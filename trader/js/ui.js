@@ -540,20 +540,8 @@
   $('btnNew').addEventListener('click', startScreen);
   $('btnLang').addEventListener('click', () => setLang(I.lang === 'en' ? 'zh' : 'en'));
 
-  /* ---------- 廣告（App 內不顯示）---------- */
-  function initAds() {
-    if (window.WACP_IS_APP) return;
-    const map = { adTop: CFG.slots && CFG.slots.top, adSide: CFG.slots && CFG.slots.side, adBottom: CFG.slots && CFG.slots.bottom };
-    for (const id in map) {
-      if (!map[id]) continue;
-      $(id).innerHTML = '<div class="adlabel">' + T('廣告') + '</div><ins class="adsbygoogle" style="display:block" data-ad-client="' + CFG.adsenseClient + '" data-ad-slot="' + map[id] + '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
-      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* 廣告載入失敗不影響遊戲 */ }
-    }
-  }
-
   /* ---------- 啟動 ---------- */
   function boot() {
-    initAds();
     const sv = loadSave();
     if (sv && !sv.finished) S = sv; else S = E.newGame('normal');
     sel = firstStock(); renderAll(); startScreen();

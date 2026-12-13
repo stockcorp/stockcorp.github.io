@@ -1,4 +1,4 @@
-/* stockcorp.github.io 共用：App（WebView 套殼）偵測、AdSense 載入、原生橋接
+/* stockcorp.github.io 共用：App（WebView 套殼）偵測、原生橋接
    放在每個頁面的 <head>，要同步載入（不要加 async/defer）。
 
    ■ 怎麼讓網頁知道自己在 App 裡（任一即可）
@@ -6,7 +6,7 @@
      2) WebView 的 User-Agent 加上 "StockcorpApp/版本"（舊的 WacpApp/、AigApp/ 也認得）
      3) 原生橋接物件：ReactNativeWebView、Capacitor、cordova、flutter_inappwebview、
         iOS webkit.messageHandlers.stockcorp、Android window.StockcorpAndroid
-   ■ 在 App 裡會：不載入 AdSense（App 請用 AdMob）、加上 html.in-app。
+   ■ 在 App 裡會：加上 html.in-app。
      遊戲切換列（回大廳／上一款／下一款）與結算推薦在大廳 App 裡照常顯示；
      只包單一款遊戲的舊套殼（WacpApp／AigApp）或網址帶 ?nav=0 才隱藏。
    ■ 套殼注意：WebView 的高度請用 match_parent，不要用 wrap_content、也不要包在 ScrollView 裡，
@@ -144,20 +144,6 @@
     w.addEventListener('load', function () { SC.post('ready', { title: d.title }); });
     return;
   }
-  // ---- 網頁版：載入 Google AdSense（自動廣告）----
-  var s = d.createElement('script');
-  s.async = true; s.crossOrigin = 'anonymous';
-  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3440199491716602';
-  d.head.appendChild(s);
-  // 底部錨定廣告出現時，把它的高度存成 CSS 變數 --sc-anchor，讓遊戲按鈕往上讓位
-  function measure() {
-    var h = 0, list = d.querySelectorAll('ins.adsbygoogle[data-anchor-status="displayed"], ins.adsbygoogle[data-anchor-shown="true"]');
-    for (var i = 0; i < list.length; i++) { var r = list[i].getBoundingClientRect(); if (r.height > 0 && r.bottom >= w.innerHeight - 4) h = Math.max(h, Math.round(w.innerHeight - r.top)); }
-    html.style.setProperty('--sc-anchor', Math.min(h, 160) + 'px');
-  }
-  w.addEventListener('load', function () {
-    measure();
-    if (w.MutationObserver) new MutationObserver(measure).observe(d.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-anchor-status', 'style'] });
-    w.addEventListener('resize', measure);
-  });
+  // 網頁版不載入任何廣告（2026-12-13 移除 Google AdSense）
+  html.style.setProperty('--sc-anchor', '0px');
 })();

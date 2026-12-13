@@ -76,9 +76,6 @@ canvas.short{height:170px}
 .actionbar{position:sticky;top:0;z-index:30;display:flex;gap:10px;justify-content:center;align-items:center;padding:8px 16px;margin-top:6px;background:rgba(11,15,25,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);flex-wrap:wrap}
 .actionbar .btn{padding:10px 24px;font-size:16px}
 .foot{max-width:1280px;margin:0 auto;padding:6px 20px 120px;color:var(--mute);font-size:12px;text-align:center}
-.ad-wrap{max-width:1280px;margin:8px auto;padding:0 20px;min-height:0;text-align:center}
-.ad-wrap ins{display:block}
-.ad-wrap .adlabel{font-size:10px;color:var(--mute);margin-bottom:2px}
 #adSide{padding:0;margin:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
@@ -122,12 +119,10 @@ canvas.short{height:170px}
   .topbar{padding:10px 12px;flex-wrap:wrap}
   .date{margin-left:0;text-align:left}
   .top-actions{margin-left:auto}
-  .ad-wrap{padding:0 12px}
   .grid2{grid-template-columns:1fr}
   #toasts{left:12px;right:12px;max-width:none}
 }
 /* App（WebView）內不顯示網頁廣告 */
-.in-app .ad-wrap{display:none!important}
 .in-app .foot{padding-bottom:30px}
 /* 隱私頁雙語 */
 html[lang=en] .zh-only{display:none}
